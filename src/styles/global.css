@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-noche: #05030f;
+  --color-velo: #0c0822;
+  --color-linea: #2b2057;
+  --color-violeta: #7c4dff;
+  --color-lavanda: #c4b1ff;
+  --color-bruma: #b3a9d6;
+  --color-luz: #f7f4ff;
+
+  --font-display: 'Bellefair', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modo día: mismos nombres de token, otros valores. Los componentes no cambian. */
+:root[data-theme='dia'] {
+  --color-noche: #f5f1ff;
+  --color-velo: #e8dfff;
+  --color-linea: #c9b9f5;
+  --color-lavanda: #5a2bd4;
+  --color-bruma: #54477c;
+  --color-luz: #160a36;
+  color-scheme: light;
+}
+/* Imágenes y piezas propias de cada modo: la oculta no se descarga. */
+:root:not([data-theme='dia']) .solo-dia,
+:root[data-theme='dia'] .solo-noche { display: none; }
+
+@layer base {
+  html {
+    background: var(--color-noche);
+    color: var(--color-luz);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-lavanda); outline-offset: 4px; }
+  ::selection { background: var(--color-violeta); color: white; }
+}
+
+@utility marco {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+@utility boton {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding-inline: 1.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.25s var(--ease-suave);
+  &:active { transform: scale(0.97); }
+}
+@utility boton-lleno {
+  background: var(--color-lavanda);
+  color: var(--color-noche);
+  &:hover { background: var(--color-luz); }
+}
+@utility boton-linea {
+  border: 1px solid color-mix(in oklab, var(--color-lavanda) 45%, transparent);
+  background: color-mix(in oklab, var(--color-noche) 82%, transparent);
+  &:hover { border-color: var(--color-luz); background: var(--color-velo); }
+}
+/* Degradado lavanda de los títulos, como en la referencia. */
+@utility titulo {
+  background: linear-gradient(100deg, var(--color-luz) 30%, var(--color-lavanda));
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+
+/* La entrada del hero es CSS puro: arranca con el primer pintado, sin esperar JavaScript. */
+.entra { animation: entra 1.1s var(--ease-suave) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes entra { from { opacity: 0; transform: translateY(1.5rem); } }
+
+/* Cambio de modo: el nuevo se abre en círculo desde el switch. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: abre 0.8s var(--ease-suave); }
+@keyframes abre { from { clip-path: circle(0 at var(--sx, 100%) var(--sy, 0)); } to { clip-path: circle(150vmax at var(--sx, 100%) var(--sy, 0)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .entra { animation: none; }
+}

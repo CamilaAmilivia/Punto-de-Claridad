@@ -1,0 +1,27 @@
+---
+import { deck } from '@/data/content';
+import HeroScene from './islands/HeroScene';
+---
+<section class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden md:min-h-[max(100svh,44rem)] md:justify-center">
+  <HeroScene client:load />
+  <div class="marco relative z-10 pb-28 pt-[48svh] md:pb-40 md:pt-28">
+    <h1 class="entra titulo max-w-[11ch] text-[clamp(2.75rem,6.400vw,5.75rem)] leading-[1.06]">La respuesta ya está en la mesa</h1>
+    <p class="entra mt-5 max-w-md text-lg text-luz/90" style="--i:1">Lecturas de tarot para mirar lo que te pasa desde otro lugar, con tiempo y sin promesas mágicas.</p>
+    <div class="entra mt-8 flex flex-wrap gap-3" style="--i:2">
+      <a href="#reservar" class="boton boton-lleno">Reservar lectura</a>
+      <a href="#carta" class="boton boton-linea">Sacar una carta</a>
+    </div>
+    <dl class="entra mt-12 hidden gap-10 md:flex" style="--i:3">
+      {deck.map((d) => (
+        <div class="flex flex-col-reverse">
+          <dt class="text-sm text-bruma">{d.label}</dt>
+          <dd class="font-display text-3xl">{d.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="absolute inset-x-0 -bottom-px z-10 h-16 w-full md:h-28" aria-hidden="true">
+    <path d="M0 62C190 8 330 28 520 74s330 40 520-2 270-52 400 22v27H0Z" fill="var(--color-noche)" />
+    <path d="M0 62C190 8 330 28 520 74s330 40 520-2 270-52 400 22" fill="none" stroke="var(--color-lavanda)" stroke-opacity=".45" vector-effect="non-scaling-stroke" />
+  </svg>
+</section>

@@ -1,0 +1,61 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Hero from '@/components/Hero.astro';
+import Logo from '@/components/Logo.astro';
+import MoonPhases from '@/components/MoonPhases.astro';
+import Topics from '@/components/islands/Topics';
+import Reveal from '@/components/islands/Reveal';
+import RitualScene from '@/components/islands/RitualScene';
+import DrawCard from '@/components/islands/DrawCard';
+import BookingForm from '@/components/islands/BookingForm';
+import { arcana, site, topics } from '@/data/content';
+---
+<Base>
+  <Header />
+  <main id="contenido">
+    <Hero />
+
+    <section id="lecturas" class="marco py-20 md:py-28">
+      <div class="mb-12 grid gap-5 md:mb-16 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-16">
+        <h2 class="titulo text-5xl leading-[1.05] md:text-7xl">¿Qué venís a preguntar?</h2>
+        <p class="max-w-md text-lg text-bruma">Elegí el tema que más se parezca a lo tuyo. En la lectura lo terminamos de afinar.</p>
+      </div>
+      <Topics topics={topics} client:visible />
+    </section>
+
+    <section id="enfoque" class="relative isolate overflow-hidden md:min-h-[44rem]">
+      <div class="relative aspect-[4/3] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:aspect-auto md:w-[78%] md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,transparent,black_45%),linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]">
+        <RitualScene client:visible />
+      </div>
+      <div class="marco flex items-center pb-20 pt-6 md:min-h-[44rem] md:py-24">
+        <div class="max-w-md">
+          <Reveal client:visible>
+            <h2 class="titulo text-5xl leading-[1.05] md:text-7xl">No venimos a adivinar</h2>
+            <p class="mt-6 text-lg">Cada carta es una imagen para pensar. La lectura ordena lo que ya sabés, le pone palabras y te deja con mejores preguntas.</p>
+            <p class="mt-4 text-lg text-bruma">Lo que hacés con eso lo decidís vos.</p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+
+    <section id="carta" class="marco py-20 md:py-32">
+      <MoonPhases />
+      <DrawCard arcana={arcana} client:visible />
+    </section>
+
+    <section id="reservar" class="border-y border-linea bg-velo py-20 md:py-28">
+      <div class="marco grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+        <div>
+          <h2 class="titulo text-5xl leading-[1.05] md:text-7xl">Reservá tu lectura</h2>
+          <p class="mt-6 max-w-md text-lg text-bruma">Elegí el tema y seguimos por WhatsApp para coordinar día y horario. El mensaje ya va escrito: sólo tenés que enviarlo.</p>
+        </div>
+        <BookingForm topics={topics} whatsapp={site.whatsapp} client:visible />
+      </div>
+    </section>
+  </main>
+  <footer class="marco flex flex-col gap-4 py-12 md:flex-row md:items-center md:justify-between">
+    <Logo />
+    <p class="max-w-lg text-sm text-bruma">El tarot es una herramienta de reflexión. No reemplaza el consejo médico, psicológico, legal ni financiero.</p>
+  </footer>
+</Base>

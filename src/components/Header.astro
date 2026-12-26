@@ -1,0 +1,32 @@
+---
+import { nav } from '@/data/content';
+import Logo from './Logo.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+---
+<header class="absolute inset-x-0 top-0 z-30 before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-36 before:bg-linear-to-b before:from-noche before:from-42% before:to-transparent md:before:h-28 md:before:from-noche/80 md:before:from-0%">
+  <div class="marco flex h-20 items-center justify-between gap-6">
+    <Logo />
+    <nav aria-label="Principal" class="hidden gap-8 md:flex">
+      {nav.map((l) => <a href={l.href} class="flex min-h-11 items-center text-sm transition-colors hover:text-lavanda">{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-3">
+      <ThemeSwitch />
+      <a href="#reservar" class="boton boton-linea hidden text-sm md:inline-flex">Reservar lectura</a>
+      <button popovertarget="menu" class="boton boton-linea px-4 text-sm md:hidden">Menú</button>
+    </div>
+  </div>
+  <nav id="menu" popover aria-label="Menú" class="m-0 h-dvh w-full max-w-none bg-noche text-luz backdrop:bg-noche md:hidden">
+    <div class="marco flex h-20 items-center justify-end">
+      <button popovertarget="menu" popovertargetaction="hide" class="boton boton-linea px-4 text-sm">Cerrar</button>
+    </div>
+    <ul class="marco mt-8 grid gap-4 font-display text-4xl">
+      {[...nav, { label: 'Reservar lectura', href: '#reservar' }].map((l) => <li><a href={l.href} class="block py-2">{l.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<script>
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) menu.hidePopover();
+  });
+</script>

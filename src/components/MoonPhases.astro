@@ -1,0 +1,19 @@
+---
+// Ocho fases, de luna nueva a menguante. Decorativo.
+const phases = Array.from({ length: 8 }, (_, i) => {
+  const p = i / 8;
+  const k = Math.cos(p * Math.PI * 2);
+  const waxing = p < 0.5;
+  // Mitad iluminada + elipse del terminador.
+  const lit = `M0-10A10 10 0 0 ${waxing ? 1 : 0} 0 10A${Math.abs(k) * 10} 10 0 0 ${waxing === k > 0 ? 0 : 1} 0-10Z`;
+  return { lit: i === 0 ? '' : lit, size: 1 + 0.5 * Math.sin(p * Math.PI) };
+});
+---
+<div class="mb-16 flex items-center justify-center gap-4 text-lavanda sm:gap-7 md:mb-24" aria-hidden="true">
+  {phases.map(({ lit, size }) => (
+    <svg viewBox="-11 -11 22 22" style={`width:${1.35 * size}rem`} class="shrink">
+      <circle r="10" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".55" stroke-width=".6" />
+      {lit && <path d={lit} fill="currentColor" />}
+    </svg>
+  ))}
+</div>

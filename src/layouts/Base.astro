@@ -1,0 +1,50 @@
+---
+import '@fontsource/bellefair/latin-400.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@/styles/global.css';
+import display from '@fontsource/bellefair/files/bellefair-latin-400-normal.woff2?url';
+import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import { site } from '@/data/content';
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#05030f" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={new URL('/img/hero.webp', Astro.site)} />
+    <link rel="preload" as="font" type="font/woff2" href={display} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sans} crossorigin />
+    <script is:inline>
+      // Antes del primer pintado: aplica el modo guardado y precarga sólo su portada.
+      (() => {
+        let day = false;
+        try { day = localStorage.getItem('punto-de-claridad:modo') === 'dia'; } catch {}
+        if (day) {
+          document.documentElement.dataset.theme = 'dia';
+          document.querySelector('meta[name="theme-color"]').content = '#f5f1ff';
+        }
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.fetchPriority = 'high';
+        link.href = `/img/hero${matchMedia('(max-width: 767.98px)').matches ? '-mobile' : ''}${day ? '-dia' : ''}.webp`;
+        document.head.append(link);
+      })();
+    </script>
+    <noscript><style is:inline>[style*='opacity:0'] { opacity: 1 !important; transform: none !important; }</style></noscript>
+  </head>
+  <body class="overflow-x-clip font-sans text-base leading-relaxed">
+    <a href="#contenido" class="boton boton-lleno fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">Ir al contenido</a>
+    <slot />
+  </body>
+</html>
